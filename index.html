@@ -153,6 +153,30 @@ canvas.draw{width:100%;aspect-ratio:1/1.1;background:#fff;border-radius:24px;tou
 .letters{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.letters button{min-height:46px;padding:0;border-radius:14px}
 .boom{animation:shake .5s}
 @keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.phead{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:10px}.phead h2{text-align:center;font-size:18px}
+#app.game>.phead .round{background:#0000002e}
+#app>.pstage{flex:1 1 0;min-height:300px;display:grid;place-items:center}
+.pwrap{grid-area:1/1;position:relative;width:min(88vw,370px,calc((100dvh - 270px) * .72));min-width:230px;aspect-ratio:.72}
+.pwrap.out{animation:card-out .32s ease-in forwards;pointer-events:none}.pwrap.in{animation:card-in .36s cubic-bezier(.2,.8,.2,1)}
+@keyframes card-out{to{translate:-115vw 0}}@keyframes card-in{from{translate:115vw 0}}
+.secret{position:absolute;inset:3px;border-radius:28px;background:#000;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;visibility:hidden}.secret.open{visibility:visible}.secret{container-type:inline-size}
+.pwrap button.pcover{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:30px;overflow:hidden;background:radial-gradient(130% 90% at 50% 0%,#ffb02e 0,#fb7a14 38%,#0000 80%),var(--a);box-shadow:inset 0 0 0 2.5px #ffffffd9,0 14px 30px #0006;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;transform:translateY(0);transition:transform .38s cubic-bezier(.2,.9,.3,1.15);color:#fff}
+.pwrap button.pcover.drag{transition:none;cursor:grabbing}.pwrap button.pcover:active{scale:1}
+.pwrap button.pcover.nudge{animation:nudge .5s ease}@keyframes nudge{40%{translate:0 -34px}}
+.pcover img{-webkit-user-drag:none;pointer-events:none}
+.pcover .artwork{top:20%;height:68%}.pcover .who{height:92%}.pcover .who.w1{height:86%}
+.pname{position:absolute;left:12px;right:12px;top:6%;font:800 46px/1.1 var(--display);text-shadow:0 3px 12px #0006;overflow-wrap:anywhere}
+.pull{position:absolute;left:0;right:0;bottom:0;padding:34px 0 18px;display:flex;flex-direction:column;align-items:center;gap:2px;background:linear-gradient(#0000,var(--a) 62%);font-weight:700;font-size:18px}.pull b{font-size:30px;line-height:1;animation:float 1.6s ease-in-out infinite}
+#app.game .secret .card{flex:0 0 68%!important;height:68%;min-height:0;background:none;box-shadow:none;animation:none;padding:14px 18px;gap:10px;justify-content:center;overflow:hidden}
+#app.game .secret .card .big{font-size:clamp(28px,9vw,42px)}#app.game .secret .card .q{font-size:20px}#app.game .secret .card p{font-size:15px}#app.game .secret .card p.big{font-size:clamp(28px,9vw,42px)}#app.game .secret .card p.q{font-size:20px}
+#app.game .secret .card p.mark{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 26px/1 var(--body);flex:none}.mark.ok{background:#34b7ec}.mark.no{background:#ff2d4f}
+#app.game .secret .card{gap:8px;padding:10px 16px}#app.game .secret .card p.big~p:not(.q){font-size:13.5px;line-height:1.35}
+.pfoot{height:122px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px}
+.pfoot button.start,.prun button.start{box-shadow:0 8px 24px #0007;min-width:180px;font:800 18px var(--display)}
+#app.game .pfoot button.main,#app.game .prun button.main{background:#17171c;color:#fff;border-radius:99px}
+.phint{text-align:center;font-size:14px;color:#ffffffd0;max-width:330px;margin:0 auto;text-wrap:balance}
+.prun{flex:1!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.pwho{font:800 28px/1.2 var(--display);margin-bottom:28px}.plabel{font-weight:700;opacity:.9}.pclock{font:800 62px/1 var(--display);font-variant-numeric:tabular-nums;margin-bottom:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro{display:none}#snow{display:none}}
 </style>
 </head>
@@ -493,10 +517,43 @@ const point=(n,v=1)=>{scores[n]=(scores[n]||0)+v;if(cur&&cur.id in OPTS.goal){co
 function board(title){const e=Object.entries(scores).sort((a,b)=>b[1]-a[1]);if(!e.length)return null;
   return box('box',el('h3','',title||'Rangliste'),...e.map(([n,v],i)=>box('rank',el('span','',(i===0?'👑 ':'')+n),el('b','',String(v)))))}
 function stepper(text,val,min,max,fn){const v=el('b','',String(val));const set=d=>{val=Math.min(max,Math.max(min,val+d));v.textContent=val;fn(val)};return box('step',el('span','',text),box('',label(btn('−',()=>set(-1)),text+' weniger'),v,label(btn('+',()=>set(1)),text+' mehr')))}
-function pass(list,i,secretView,done){
-  if(i>=list.length)return done();
-  screen('Weitergeben',card(P('📱','huge'),P(list[i],'big'),P('Nimm das Handy. Niemand sonst schaut.')),bottom(btn('Meine Karte zeigen',()=>
-    screen('Nur für '+list[i],secretView(i),bottom(btn('Verstecken und weitergeben',()=>pass(list,i+1,secretView,done),'main'))),'main')))}
+function pass(list,_,secretView,done){
+  const g=cur,looks=shuffle(GAMES).slice(0,list.length);
+  const stage=box('pstage'),foot=box('pfoot');
+  let i=0;
+  const head=box('phead',el('span'),el('h2','',g.t),label(btn('✕',()=>lobby(g),'round'),'Runde abbrechen'));
+  $app.dataset.t='pass';$app.replaceChildren(head,stage,foot);$app.scrollTop=0;
+  const how=()=>P('Ziehe deine Karte nach oben, um dein Geheimnis zu sehen. Achte darauf, dass niemand sonst es sieht.','phint');
+  const show=()=>{
+    const wrap=box('pwrap'),secret=box('secret',secretView(i)),cover=btn('',null,'pcover');
+    const art=artwork(looks[i%looks.length]);art.classList.add('live');art.querySelector('.prop').remove();
+    const name=el('span','pname',list[i]);if(list[i].length>8)name.style.fontSize=Math.max(24,360/list[i].length)+'px';
+    cover.append(art,name,box('pull',el('b','','↑'),el('span','','Karte aufdecken')));
+    label(cover,'Karte von '+list[i]+' aufdecken');
+    secret.querySelectorAll('.big').forEach(e=>{const n=Math.max(...e.textContent.split(/[\s-]+/).map(w=>w.length));e.style.fontSize=`min(42px,${Math.round(128/Math.max(n,3))}cqw)`});
+    secret.setAttribute('aria-hidden','true');wrap.append(secret,cover);
+    let seen=false,y0=null,dy=0;
+    const max=()=>wrap.clientHeight*.68;
+    const move=v=>{dy=v;cover.style.transform=v?`translateY(${-v}px)`:'';secret.classList.toggle('open',v>4);secret.setAttribute('aria-hidden',v<=4);if(v>max()*.6&&!seen){seen=true;buzz(15)}};
+    const drop=()=>{y0=null;cover.classList.remove('drag');move(0);if(seen)ready()};
+    const ready=()=>{if(foot.querySelector('button'))return;
+      const last=i===list.length-1;
+      foot.replaceChildren(btn(last?'Spiel starten':'Weitergeben',next,'main start'),P(last?'Alle bereit? Dann kann’s losgehen!':'Gerät an den nächsten Spieler weitergeben','phint'))};
+    cover.onpointerdown=e=>{y0=e.clientY;cover.classList.add('drag');try{cover.setPointerCapture(e.pointerId)}catch(x){}};
+    cover.onpointermove=e=>{if(y0!==null)move(Math.max(0,Math.min(max(),(y0-e.clientY)*1.15)))};
+    cover.onpointerup=cover.onpointercancel=cover.onlostpointercapture=()=>{if(y0===null)return;
+      if(dy<8){cover.classList.remove('drag');y0=null;cover.classList.add('nudge');later(500,()=>cover.classList.remove('nudge'));return}
+      drop()};
+    cover.onclick=e=>{if(e.detail===0){if(dy)drop();else{cover.classList.add('drag');move(max())}}};
+    cover.oncontextmenu=e=>e.preventDefault();
+    stage.append(wrap);foot.replaceChildren(how());
+    return wrap};
+  const next=()=>{
+    if(i===list.length-1)return done();
+    const old=stage.lastChild;i++;foot.replaceChildren(how());
+    old.classList.add('out');later(320,()=>old.remove());
+    show().classList.add('in')};
+  show()}
 
 let audio,sound=store.get('sound',true);
 function beep(freq,dur,type){if(!sound)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume&&audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=type||'square';o.frequency.value=freq;g.gain.setValueAtTime(.15,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}catch(e){}}
@@ -1011,6 +1068,7 @@ let goals=store.get('goals',{});
 const goalOf=id=>({on:true,n:OPTS.goal[id],...goals[id]});
 function saveGoal(id,patch){goals[id]={...goalOf(id),...patch};store.set('goals',goals)}
 function setRow(icon,name,value,fn){const b=btn('',fn,'setrow');b.append(el('i','',icon),el('span','',name),el('em','',value),el('u','','›'));return b}
+function switchRow(icon,name,on,fn){const b=btn('',fn,'setrow');b.setAttribute('role','switch');b.setAttribute('aria-checked',on);b.append(el('i','',icon),el('span','',name),el('s',on?'on':''));return b}
 function chooser(title,names,sel,fn){sheet(title,...names.map(n=>btn((sel(n)?'✓  ':'')+n,()=>fn(n),sel(n)?'white':'')),btn('Fertig',closeSheets,'main'))}
 function levelSheet(g){
   chooser('Modus',LEVELS,n=>levels.includes(n),n=>{
@@ -1043,6 +1101,9 @@ function lobby(g,from){
   const nm=OPTS.num[g.id];
   if(nm){const max=Math.max(1,nm[3]());if(nm[1]()>max)nm[2](max);rows.push(setRow('🎭',nm[0],String(nm[1]()),()=>numberSheet(nm[0],nm[1](),1,max,v=>{nm[2](v);lobby(g)})))}
   let points=null;
+  if(g.id==='imp'){const set=p=>{Object.assign(impOpt,p);store.set('impOpt',impOpt);lobby(g)};
+    rows.push(switchRow('🔎','Hinweise für Imposter',impOpt.hint,()=>set({hint:!impOpt.hint})));
+    points=box('settings',switchRow('⏰','Zeitlimit',impOpt.time,()=>set({time:!impOpt.time})),impOpt.time?setRow('🕓','Dauer',impOpt.min+' Minuten',()=>numberSheet('Dauer in Minuten',impOpt.min,1,15,v=>set({min:v}))):null)}
   if(g.id in OPTS.goal){const gl=goalOf(g.id);
     const sw=btn('',()=>{saveGoal(g.id,{on:!gl.on});lobby(g)},'setrow');sw.setAttribute('role','switch');sw.setAttribute('aria-checked',gl.on);sw.append(el('i','','💯'),el('span','','Punkte-Ziel'),el('s',gl.on?'on':''));
     points=box('settings',sw,gl.on?setRow('🏆','Punkte zum Sieg',String(gl.n),()=>numberSheet('Punkte zum Sieg',gl.n,1,50,v=>{saveGoal(g.id,{n:v});lobby(g)})):null)}
@@ -1152,16 +1213,6 @@ function fact(){
   const reveal=()=>screen('Fakt oder Fake',card(el('p','big',f[1]?'Fakt!':'Fake!'),el('p','q',f[0]),el('p','',f[2])),box('bottom',btn('Nächste Aussage',fact,'main')));
   screen('Fakt oder Fake',card(el('p','q',f[0]),el('p','','Stimmt ab, dann deckt auf.')),box('bottom',btn('Auflösen',reveal,'main')))}
 
-let impN=1,impCat='Orte';
-function imposter(){
-  if(!catNames().includes(impCat))impCat='Orte';
-  const max=Math.max(1,Math.floor((players.length-1)/2));impN=Math.min(impN,max);
-      const word=rnd(impCat==='18+'?SPICY:WORDS[impCat]);const imps=shuffle(players.map((_,i)=>i)).slice(0,impN);
-      pass(players,0,i=>card(...(imps.includes(i)?[el('p','big','Imposter'),el('p','','Kategorie: '+impCat+'. Tu so, als wüsstest du das Wort.')]:[el('p','','Das Wort ist'),el('p','big',word)])),()=>{
-        screen('Diskutiert!',card(el('p','big',rnd(players)),el('p','','fängt mit dem ersten Hinweis an.')),box('bottom',btn('Auflösen',()=>
-          screen('Auflösung',card(el('p','',imps.length>1?'Die Imposter waren':'Der Imposter war'),el('p','big',imps.map(i=>players[i]).join(', ')),el('p','q','Wort: '+word)),box('bottom',btn('Neue Runde',imposter,'main'))),'main')))})
-}
-
 /* ---------- Zeitbombe ---------- */
 function bomb(){
   const cat=rnd(levels.includes('18+')&&adult?BOMB.concat(BOMB18):BOMB);
@@ -1197,6 +1248,28 @@ function picker(){
   const out=el('p','q center','');
   screen('Wer ist dran?',area,out,players.length?btn('Oder zufälligen Namen ziehen',()=>{out.textContent=rnd(players)},'main'):null)}
 
+/* ---------- Imposter ---------- */
+let impN=1,impCat='Orte';
+const impOpt={hint:true,time:true,min:4,...store.get('impOpt',{})};
+const IMPHINT={"Schwimmbad": "Handtuch", "Zahnarzt": "Bohren", "Flughafen": "Warteschlange", "Kino": "Dunkelheit", "Baumarkt": "Schrauben", "Freizeitpark": "Anstehen", "Krankenhaus": "Weiße Kittel", "Bibliothek": "Leise sein", "Campingplatz": "Heringe", "Fitnessstudio": "Spiegel", "Döner": "Alufolie", "Sushi": "Stäbchen", "Pfannkuchen": "Wenden", "Popcorn": "Knallen", "Lasagne": "Schichten", "Wassermelone": "Kerne", "Brezel": "Salz", "Currywurst": "Pommesgabel", "Eiswürfel": "Gefrierfach", "Nutella": "Frühstück", "Pinguin": "Frack", "Faultier": "Zeitlupe", "Hai": "Zähne", "Giraffe": "Hals", "Igel": "Laubhaufen", "Flamingo": "Ein Bein", "Krokodil": "Handtasche", "Eichhörnchen": "Vorrat", "Oktopus": "Tinte", "Känguru": "Beutel", "Staubsauger": "Krach", "Regenschirm": "Vergessen", "Kopfhörer": "Kabelsalat", "Toaster": "Krümel", "Skateboard": "Rollen", "Fernbedienung": "Sofaritze", "Zahnbürste": "Zweimal täglich", "Rucksack": "Schultern", "Taschenlampe": "Batterien", "Wecker": "Schlummern", "Pilot": "Durchsage", "Bäcker": "Früh aufstehen", "Detektiv": "Lupe", "Feuerwehrmann": "Leiter", "Friseur": "Spitzen", "Programmierer": "Kaffee", "Zauberer": "Hut", "Lehrer": "Ferien", "Taucher": "Druck", "YouTuber": "Abonnieren", "Kondom": "Verpackung", "Handschellen": "Schlüssel", "Dirty Talk": "Flüstern", "Knutschfleck": "Rollkragen", "One-Night-Stand": "Frühstück", "Reizwäsche": "Spitze", "Massageöl": "Rutschig", "Sextoy": "Nachttisch"};
+function imposter(){
+  if(!catNames().includes(impCat))impCat='Orte';
+  const max=Math.max(1,Math.floor((players.length-1)/2));impN=Math.min(impN,max);
+  const word=draw('imp'+impCat,impCat==='18+'?SPICY:WORDS[impCat]),imps=shuffle(players.map((_,i)=>i)).slice(0,impN);
+  const mark=ok=>el('p','mark '+(ok?'ok':'no'),ok?'✓':'✕');
+  const solve=()=>screen('Auflösung',card(P(imps.length>1?'Die Imposter waren':'Der Imposter war'),P(imps.map(i=>players[i]).join(', '),'big'),P('Wort: '+word,'q')),bottom(btn('Neue Runde',imposter,'main')));
+  const vote=title=>screen(title,card(P('☝️','huge'),P('Zeigt auf drei auf den Imposter.','q')),bottom(btn('Auflösen',solve,'main')));
+  pass(players,0,i=>imps.includes(i)?card(mark(false),P('Imposter','big'),P(impOpt.hint?'Hinweis: '+IMPHINT[word]:'Tu so, als wüsstest du das Wort.')):card(mark(true),P(word,'big')),()=>{
+    const clock=P('','pclock'),end=Date.now()+impOpt.min*60000;
+    const tick=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000));clock.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+      if(!s){clear();beep(200,.8);buzz(500);vote('Zeit um!')}};
+    const stop=btn(impOpt.time?'Stop':'Auflösen',()=>{clear();impOpt.time?vote('Abstimmen!'):solve()},'main start');
+    $app.dataset.t='timer';
+    $app.replaceChildren(box('phead',el('span'),el('h2','',cur.t),label(btn('✕',()=>lobby(cur),'round'),'Runde abbrechen')),
+      box('prun',P(rnd(players)+' beginnt!','pwho'),...(impOpt.time?[P('Timer','plabel'),clock]:[]),stop),
+      P(impOpt.time?'Stoppt den Timer, wenn ihr glaubt, den Imposter gefunden zu haben.':'Reihum sagt jeder ein Wort. Löst auf, wenn ihr abgestimmt habt.','phint'));
+    if(impOpt.time){tick();every(250,tick)}})}
+
 /* ---------- Rollenspiele ---------- */
 let wolves=1,gang=1;
 function roleGame(title,bad,count,specials,rest,info,steps,again){
@@ -1222,7 +1295,7 @@ function reveal(title,text,sub,again){screen(title,card(P(text,'big'),sub?P(sub,
 function spy(){
   screen('Wer ist der Spion?',card(P('🕶️','huge'),P('Alle sehen Ort und Rolle. Nur der Spion tappt im Dunkeln.','q')),bottom(btn('Runde starten',()=>{
     const place=draw('spot',Object.keys(SPOTS)),roles=shuffle(SPOTS[place].split('|')),s=Math.floor(Math.random()*players.length);
-    pass(players,0,i=>i===s?card(P('Du bist der','q'),P('Spion','big'),P('Mögliche Orte: '+Object.keys(SPOTS).join(', '))):card(P('Ort'),P(place,'big'),P('Deine Rolle: '+roles[i%roles.length],'q')),()=>{
+    pass(players,0,i=>i===s?card(el('p','mark no','✕'),P('Du bist der','q'),P('Spion','big'),P('Mögliche Orte: '+Object.keys(SPOTS).join(', '))):card(el('p','mark ok','✓'),P('Ort'),P(place,'big'),P('Deine Rolle: '+roles[i%roles.length],'q')),()=>{
       let left=480;const clock=P('8:00','timer');
       screen('Wer ist der Spion?',clock,card(P(rnd(players),'big'),P('stellt die erste Frage.'),P('Orte: '+Object.keys(SPOTS).join(', '))),bottom(btn('Auflösen',()=>{clear();reveal('Auflösung',players[s],'war der Spion. Ort: '+place,spy)},'main')));
       every(1000,()=>{left--;clock.textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');if(left<=0){clear();beep(200,.8);clock.textContent='Abstimmen!'}})})},'main')))}
