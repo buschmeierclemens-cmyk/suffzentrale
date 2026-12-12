@@ -345,7 +345,7 @@ body:has(.land) #snow{display:none}
 #app.game[data-t=choose]{background:#1a0a2a}
 #app.game[data-t=trust]{background:linear-gradient(#5b6cf7,#9d4cf7 48%,#d900f0)}
 #app.game[data-t=tabu],#app.game[data-t=tabuend]{background:linear-gradient(#5d69f6,#0a86f8)}
-#app.game[data-t=never]{background:radial-gradient(circle,#ffffff12 0 56px,#0000 58px) 0 0/140px 160px,#f59a0b}
+#app.game[data-t=never]{background:radial-gradient(circle,#ffffff12 0 56px,#0000 58px) 0 0/140px 160px,var(--nbg,#e8142f);transition:background-color .5s}
 #app.game[data-t=doodle]{background:#262629}
 #app.game[data-t=mix]{background:var(--m)}
 #app.game[data-t=trust]::before,#app.game[data-t=tabu]::before,#app.game[data-t=tabuend]::before,#app.game[data-t=never]::before,#app.game[data-t=doodle]::before,#app.game[data-t=mix]::before,#app.game[data-t=choose]::before{display:none}
@@ -353,15 +353,17 @@ body:has(.land) #snow{display:none}
 .aura i{position:absolute;width:150vmax;height:150vmax;left:-75vmax;top:-75vmax;border-radius:50%;background:radial-gradient(closest-side,#d600e8,#0000);animation:drift 9s ease-in-out infinite alternate}
 .aura i:nth-child(2){left:auto;right:-80vmax;background:radial-gradient(closest-side,#4b5cff,#0000);animation-duration:11s}
 .aura i:nth-child(3){top:auto;bottom:-80vmax;left:-20vmax;background:radial-gradient(closest-side,#12a08a,#0000);animation-duration:13s}
+/* Gewinnerfarbe färbt den Hintergrund */
+.aura i.wglow{left:-50vmax;top:-30vmax;width:120vmax;height:120vmax;background:radial-gradient(closest-side,var(--w,#17f04a),#0000);opacity:0;animation:none;transition:opacity .9s}.aura.won i.wglow{opacity:.75}.ptask{transition:color .6s}
 @keyframes drift{to{transform:translate(22vw,18vh) scale(1.15)}}
 .ptask{text-align:center;font:800 19px/1.3 var(--display);max-width:340px;margin:0 auto;min-height:50px;text-wrap:balance}
-.arena{flex:1 0 340px!important;position:relative;margin:0 -16px;touch-action:none;overflow:hidden}
+.farena{flex:1 0 340px!important;position:relative;margin:0 -16px;touch-action:none;overflow:hidden}
 .ahint{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 44px;pointer-events:none;transition:opacity .25s}
 .ahint i{font-style:normal;font-size:64px}.ahint b{font:800 34px var(--display)}
-.arena.touched .ahint{opacity:0}.arena.touched .ahint.show{opacity:1}
-.wmark{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font:400 38px var(--chunk);color:transparent;-webkit-text-stroke:2px #ffffff45;opacity:0;transition:opacity .4s;pointer-events:none}.arena.over .wmark{opacity:1}
+.farena.touched .ahint{opacity:0}.farena.touched .ahint.show{opacity:1}
+.wmark{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font:400 38px var(--chunk);color:transparent;-webkit-text-stroke:2px #ffffff45;opacity:0;transition:opacity .4s;pointer-events:none}.farena.over .wmark{opacity:1}
 .fring{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:15px solid var(--r);background:#ffffff1f;box-shadow:0 8px 30px #0007;pointer-events:none;animation:fpop .3s;transition:transform .4s,opacity .35s,background .25s}
-.arena.armed .fring{animation:fpulse .45s ease-in-out infinite alternate}
+.farena.armed .fring{animation:fpulse .45s ease-in-out infinite alternate}
 .fring.win{background:var(--r);transform:scale(1.2)}.fring span{position:absolute;right:-14px;top:-44px;font-size:42px}.fring.lose{opacity:0;transform:scale(.4)}
 @keyframes fpop{from{transform:scale(0)}}@keyframes fpulse{to{transform:scale(1.14)}}
 .afoot{min-height:58px;display:flex;justify-content:center}
@@ -379,7 +381,7 @@ body:has(.land) #snow{display:none}
 #app.game button.mtime{background:#14121a;color:#fff;font:800 18px var(--display);opacity:1}
 .mart{height:clamp(140px,27vh,250px);pointer-events:none}.mart svg{width:100%;height:100%;display:block}
 .ndeck{flex:1 0 380px!important;position:relative;perspective:1200px;margin:6px 6px 8px}
-.ncard{position:absolute;inset:0;border-radius:36px;background:radial-gradient(85% 60% at 50% 45%,#ffe62a,#f7cb05);box-shadow:inset 0 0 0 3px #fff,0 20px 44px #7a3d0070;color:#14121a;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 22px 26px;touch-action:pan-y;animation:wob 5s ease-in-out infinite}
+.ncard{position:absolute;inset:0;border-radius:36px;background:radial-gradient(85% 60% at 50% 45%,var(--c1,#ffe62a),var(--c2,#f7cb05));box-shadow:inset 0 0 0 3px #fff,0 20px 44px #0000004d;color:#14121a;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 22px 26px;touch-action:pan-y;animation:wob 5s ease-in-out infinite}
 .ncard h3{white-space:pre-line;font:800 34px/1 var(--display)}.ntext{margin:auto 0;font:800 clamp(20px,6vw,26px)/1.3 var(--display);text-wrap:balance}.nico{font-size:38px}
 @keyframes wob{0%,100%{transform:rotateY(-6deg) rotateX(2deg)}50%{transform:rotateY(6deg) rotateX(-2deg)}}
 .ncard.come{animation:ncome .38s}.ncard.gone{animation:ngone .38s forwards}.ncard.gone-r{animation:ngoner .38s forwards}
@@ -415,7 +417,7 @@ body:has(.land) #snow{display:none}
 .dstory{font:800 22px/1.35 var(--display);max-width:300px;text-wrap:balance}
 .fadein{animation:fadein .45s}@keyframes fadein{from{opacity:0;transform:translateY(14px)}}
 textarea.own{width:100%;border-radius:18px;background:#0c0c10;border:2px solid var(--panel2);color:#fff;padding:12px 14px;font:inherit;user-select:text;-webkit-user-select:text;resize:vertical}
-@media (max-height:700px){.ndeck{flex-basis:320px!important}.tstage{flex-basis:300px!important}.arena{flex-basis:280px!important}.dcard{flex-basis:290px!important}.dcard.mini{flex-basis:150px!important}.flip.dflip .inner{aspect-ratio:.95}.flip.tflip .inner{aspect-ratio:1.7}.mstage{gap:18px}.tword{font-size:28px}.tforb{gap:4px}}
+@media (max-height:700px){.ndeck{flex-basis:320px!important}.tstage{flex-basis:300px!important}.farena{flex-basis:280px!important}.dcard{flex-basis:290px!important}.dcard.mini{flex-basis:150px!important}.flip.dflip .inner{aspect-ratio:.95}.flip.tflip .inner{aspect-ratio:1.7}.mstage{gap:18px}.tword{font-size:28px}.tforb{gap:4px}}
 ol.news{list-style:none;counter-reset:n;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;text-align:left}
 ol.news li{counter-increment:n;display:flex;gap:12px;align-items:center;font-weight:600;line-height:1.35}
 ol.news li::before{content:counter(n);flex:0 0 28px;height:28px;border-radius:50%;background:#ff2d55;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
@@ -2699,13 +2701,13 @@ const WINE=['⚡','👑','🔥','🥀','🎯','💥'];
 function fingers(){
   const pool=catsOf(PCATS,pickOpt.cats).concat(pickOpt.cats.length?ownList('ownPunish').map(t=>({t,e:'✏️'})):[]);
   let task=draw('pick'+pickOpt.cats.join(),pool);
-  const aura=()=>box('aura',el('i'),el('i'),el('i'));
+  const aura=()=>box('aura',el('i'),el('i'),el('i'),el('i','wglow'));
   const intro=()=>{
     const txt=P(task.t,'pbig'),ico=P(task.e,'pico');
     frame('choose','Wen trifft es?',aura(),box('pmid',ico,txt,btn('↻  Strafe ändern',()=>{task=draw('pick'+pickOpt.cats.join(),pool);intro()},'ghost')),
       bottom(btn('Start',()=>arena(),'dark start')))};
   const arena=()=>{
-    const area=el('div','arena'),head=P(pickOpt.punish?task.t:'','ptask'),foot=box('afoot');
+    const area=el('div','farena'),head=P(pickOpt.punish?task.t:'','ptask'),foot=box('afoot');
     const hint=box('ahint',el('i','','👆'),el('b','','Chooser'),P(''));
     const need=pickOpt.win+1;
     const say=again=>hint.lastChild.textContent=`Lege mindestens ${need} Finger auf den Bildschirm, um ${again?'neu ':''}zu starten`;
@@ -2718,12 +2720,13 @@ function fingers(){
     const choose=()=>{
       if(!area.isConnected)return;done=true;t=null;area.classList.remove('armed');
       const win=new Set(shuffle([...dots.keys()]).slice(0,pickOpt.win));
+      const wc=dots.get([...win][0]).style.getPropertyValue('--r');document.querySelector('.wglow')?.style.setProperty('--w',wc);document.querySelector('.aura')?.classList.add('won');head.style.color='color-mix(in srgb,'+wc+' 45%,#fff)';
       dots.forEach((d,k)=>{if(win.has(k)){d.classList.add('win');d.append(el('span','',rnd(WINE)))}else d.classList.add('lose')});
       area.classList.add('over');beep(700,.3,'sine');buzz(300);say(true);
       later(2600,()=>{hint.classList.add('show');dots.forEach(d=>d.classList.add('lose'));area.classList.remove('over');
         if(pickOpt.punish)foot.replaceChildren(btn('Neue Strafe',()=>{task=draw('pick'+pickOpt.cats.join(),pool);intro()},'dark start'))})};
     const plan=()=>{stop();if(dots.size>=need){void area.offsetWidth;area.classList.add('armed');beep(420,.08,'sine');t=later(2600,choose)}};
-    const reset=()=>{done=false;dots.forEach(d=>d.remove());dots.clear();area.classList.remove('over');hint.classList.remove('show');foot.replaceChildren()};
+    const reset=()=>{document.querySelector('.aura')?.classList.remove('won');head.style.color='';done=false;dots.forEach(d=>d.remove());dots.clear();area.classList.remove('over');hint.classList.remove('show');foot.replaceChildren()};
     area.onpointerdown=e=>{
       e.preventDefault();if(done){if(!foot.childElementCount&&pickOpt.punish)return;reset()}
       try{area.setPointerCapture(e.pointerId)}catch(x){}
@@ -2801,7 +2804,7 @@ function trust(){
   const result=yes=>{
     const marks=players.map((_,i)=>el('i','',String(i+1))),row=box('marks',...marks),out=box('tout'),foot=box('bottom');
     frame('trust',title,quote(),row,out,foot);
-    marks.forEach((m,i)=>later(350+i*380,()=>{m.textContent='✓';m.classList.add('on');beep(500+i*60,.08,'sine')}));
+    const ja=new Set(shuffle(marks.map((_,i)=>i)).slice(0,yes));marks.forEach((m,i)=>later(350+i*380,()=>{if(ja.has(i)){m.textContent='✓';m.classList.add('on');beep(520+i*60,.08,'sine')}else{m.classList.add('nein');beep(200,.05,'sine')}}));
     const show=guess=>{
       out.replaceChildren(P(yes===0?'Niemand stimmt zu. Oder traut sich keiner? 👀':yes===players.length?'Alle sagen Ja! 😳':`${yes}× Ja, aber wer ist es? 🤭`,'tres'),
         guess==null?'':P(guess===yes?'Richtig geschätzt!':`Ihr habt ${guess} getippt.`,'tsub'));
@@ -2988,11 +2991,13 @@ etwas getan, von dem bis heute niemand weiß.
 jemanden absichtlich eifersüchtig gemacht.`]];
 const neverOpt={cats:['klass'],...store.get('neverOpt',{})};
 const setNever=p=>{Object.assign(neverOpt,p);store.set('neverOpt',neverOpt)};
+const NCOL=[['#ffb21f','#f08a00','#e8142f'],['#3b8bff','#1769e8','#6a5cf0'],['#1fd36b','#0ea34e','#0b7f8c'],['#ff4f9a','#e0237a','#8a2be2'],['#ffe62a','#f7cb05','#f59a0b']];
+let ncol=-1;
 function nevercards(){
   const key='never'+neverOpt.cats.join(),pool=catsOf(NCATS(),neverOpt.cats).concat(eigene('never').map(t=>({t,e:'✏️',own:true})));
   const deck=box('ndeck'),next=btn('Weiter',()=>deal(),'dark start');
   let busy=false;
-  const make=()=>{const c=draw(key,pool),card=box('ncard',el('h3','','ICH HABE\nNOCH NIE'),P(c.t,'ntext'),P(c.e,'nico'));card.item=c;
+  const make=()=>{const c=draw(key,pool);ncol=(ncol+1+Math.floor(Math.random()*(NCOL.length-1)))%NCOL.length;const nc=NCOL[ncol];$app.style.setProperty('--nbg',nc[2]);const card=box('ncard',el('h3','','ICH HABE\nNOCH NIE'),P(c.t,'ntext'),P(c.e,'nico'));card.style.setProperty('--c1',nc[0]);card.style.setProperty('--c2',nc[1]);card.item=c;
     let x0=null;card.onpointerdown=e=>x0=e.clientX;card.onpointerup=e=>{if(x0!==null&&Math.abs(e.clientX-x0)>50)deal(e.clientX-x0);x0=null};return card};
   const deal=dx=>{
     if(busy)return;busy=true;const old=deck.lastChild,fresh=make();
@@ -5305,8 +5310,8 @@ DUELL.sort((a,b)=>{const o=['becher','hockey','reaktion','vier','tauziehen','ttt
 /* ---------- Update-Hinweis beim Start ---------- */
 /* Regel: Jeder neue Upload mit Änderungen bekommt eine neue Nummer (0.9, 0.9.1, 0.9.2 …, 1.0 = Ende der Beta).
    Dazu NEWS mit den Neuerungen dieser Nummer ersetzen, dann erscheint der Hinweis einmal neu. */
-const VERSION='1.0';
-const NEWS=['Die Vollversion ist da, die Beta ist vorbei','Alle Figuren und Titelbilder mit sauberen Rändern','Neue Fragen statt der fast doppelten','iPhone: Kein lila Balken mehr oben. Für das Bild bis hinter die Uhr die App einmal löschen und neu zum Home-Bildschirm hinzufügen (gespeicherte Namen gehen dabei verloren)','52 Spiele, davon 9 für zu zweit','Neuer Startbildschirm, Silvester Special und neue Einstellungen mit Profil und Erfolgen'];
+const VERSION='1.0.1';
+const NEWS=['Chooser: Die Strafe steht oben und der Hintergrund färbt sich in der Farbe des Verlierers','Ich habe noch nie: Karte und Hintergrund wechseln die Farbe','Traust du dich?: Im Ergebnis sind nur die Ja-Kästchen abgehakt','Alle Figuren und Titelbilder mit sauberen Rändern','Neue Fragen statt der fast doppelten','iPhone: Kein lila Balken mehr oben. Für das Bild bis hinter die Uhr die App einmal löschen und neu zum Home-Bildschirm hinzufügen (gespeicherte Namen gehen dabei verloren)','52 Spiele, davon 9 für zu zweit','Neuer Startbildschirm, Silvester Special und neue Einstellungen mit Profil und Erfolgen'];
 function updateInfo(){
   store.set('update',VERSION);
   const list=el('ol','news');NEWS.forEach(t=>list.append(el('li','',t)));
